@@ -1,0 +1,14 @@
+/*
+  Darleine Abellard
+  Bobyard FDE/Full Stack Engineer Challenge
+  Resets Vite's default dark-mode styles 
+  so App.css works as intended 
+*/
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
