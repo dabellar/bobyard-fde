@@ -155,10 +155,7 @@ function App() {
             {errorMessage}
           </p>
         )}
-
-        {/**
-         * brief, self-clearing confirmation
-         */}
+        
         {statusMessage && (
           <p className="status-banner" role="status">
             {statusMessage}

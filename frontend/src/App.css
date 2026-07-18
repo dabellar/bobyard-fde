@@ -12,9 +12,7 @@ Color Palette:
     #5b3a8e -> rich purple (author name, links)
     #6b6275 -> muted lavender-gray (secondary/meta text)
     #b3a5c9 -> dusty lavender (borders, throughout)
-    #900000 -> deep red (delete actions, error text -- kept red
-               deliberately, as a standard danger/warning color that
-               shouldn't blend into the rest of the palette)
+    #900000 -> deep red (delete actions, error text)
     #155724 -> dark green (status/success text, unchanged)
 */
 
