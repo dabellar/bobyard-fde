@@ -227,17 +227,6 @@ textarea:focus-visible {
   flex: 1;
 }
 
-.edit-comment-form textarea {
-  margin: 0.6rem 0.75rem 0 0.75rem;
-  font-family: inherit;
-  font-size: 0.85rem;
-  padding: 0.4rem;
-  border: 1px solid #999999;
-  border-radius: 6px;
-  resize: vertical;
-  min-height: 3rem;
-}
-
 /* visually hides an element while keeping it available to screen
    readers */
 .visually-hidden {
