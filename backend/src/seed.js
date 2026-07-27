@@ -15,14 +15,15 @@ const { getDb } = require("./db");
  */
 async function seed() {
   const db = await getDb();
-  const raw = await fs.readFile("./given-comments.json", "utf8");
+  const raw = await fs.readFile("./comments_threaded.json", "utf8");
   const { comments } = JSON.parse(raw);
   // clear existing rows
   await db.run("DELETE from comments");
 
   for (const comment of comments) {
     await db.run(
-      "INSERT INTO comments (author, text, date, likes, image) VALUES (?, ?, ?, ?, ?)",
+      "INSERT INTO comments (parent, author, text, date, likes, image) VALUES (?, ?, ?, ?, ?, ?)",
+      comment.parent,
       comment.author,
       comment.text,
       comment.date,

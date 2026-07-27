@@ -50,19 +50,20 @@ app.get("/comments", async (req, res, next) => {
  * Send a 500 error if something's wrong server side
  */
 app.post("/comments", async (req, res, next) => {
-  const { text } = req.body;
+  const { text, parent } = req.body;
   if (!text) {
     res.status(CLIENT_ERR_CODE);
     return next(Error("text is required to add a comment"));
   }
   try {
     const result = await db.run(
-      "INSERT INTO comments (author, text, date, likes, image) VALUES (?, ?, ?, ?, ?)",
+      "INSERT INTO comments (author, text, date, likes, image, parent) VALUES (?, ?, ?, ?, ?)",
       "Admin",
       text,
       new Date().toISOString(),
       0,
       "",
+      parent,
     );
     const newComment = await db.get(
       "SELECT * FROM comments WHERE id = ?",

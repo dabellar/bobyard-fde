@@ -147,6 +147,10 @@ textarea:focus-visible {
   overflow-y: auto;
 }
 
+.replies {
+  list-style: none;
+}
+
 /* ------------------- COMMENT CARD ------------------- */
 
 .comment-card {

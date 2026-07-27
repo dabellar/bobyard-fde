@@ -29,11 +29,11 @@ export async function fetchComments() {
  * @returns {Promise<Object>} the newly created comment
  * @throws {Error} if the request fails
  */
-export async function addComment(text) {
+export async function addComment(text, parent) {
   const response = await fetch(`${API_BASE}/comments`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, parent }),
   });
   if (!response.ok) {
     throw new Error("Failed to add comment");
