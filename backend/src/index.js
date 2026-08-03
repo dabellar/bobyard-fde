@@ -57,7 +57,7 @@ app.post("/comments", async (req, res, next) => {
   }
   try {
     const result = await db.run(
-      "INSERT INTO comments (author, text, date, likes, image, parent) VALUES (?, ?, ?, ?, ?)",
+      "INSERT INTO comments (author, text, date, likes, image, parent) VALUES (?, ?, ?, ?, ?, ?)",
       "Admin",
       text,
       new Date().toISOString(),

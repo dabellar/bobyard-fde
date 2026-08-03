@@ -29,7 +29,7 @@ async function getDb() {
             date TEXT not NULL,
             likes INTEGER not NULL DEFAULT 0,
             image TEXT, 
-            parent INTEGER NOT NULL
+            parent INTEGER
         )
     `);
 

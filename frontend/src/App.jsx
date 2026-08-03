@@ -63,6 +63,7 @@ function App() {
   /**
    * Fetch comments on load, tracking loading and error state
    */
+  
   useEffect(() => {
     async function loadComments() {
       try {
@@ -75,7 +76,7 @@ function App() {
         setIsLoading(false);
       }
     }
-    loadComments();
+    loadComments()
   }, []);
 
     /************************** HANDLERS ***************************/
@@ -167,7 +168,7 @@ function App() {
       evt.preventDefault();
       setErrorMessage(null);
       try {
-        const created = await addComment(comment);
+        const created = await addComment(comment, parent);
         setComments([...comments, created]);
         setReplyText("");
         setReplyTo(null);
@@ -243,6 +244,9 @@ function App() {
                     <button className="btn btn-danger" onClick={() => setDeletedComment(comment)}>
                       Delete
                     </button>
+                    <button className="btn" onClick={() => setReplyTo(comment)}>
+                      Reply
+                    </button>
                   </footer>
                 </div>
 
@@ -258,6 +262,23 @@ function App() {
                       </button>
                     </div>
                   </div>
+                )}
+                {replyTo?.id === comment.id && (
+                  <form onSubmit={(evt) => handleReply(evt, comment.id, replyText)}>
+                    <label htmlFor={`reply-${comment.id}`} className="visually-hidden">
+                      Reply to comment:
+                    </label>
+                     <textarea
+                        id={`reply-${comment.id}`}
+                        value={replyText}
+                        onChange={(evt) => setReplyText(evt.target.value)}
+                        required
+                      />
+                      <button type="submit" className="btn">Post reply</button>
+                      <button type="button" className="btn" onClick={() => setReplyTo(null)}>
+                        Cancel
+                      </button>
+                  </form>
                 )}
               </>
               )}
