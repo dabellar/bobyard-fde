@@ -9,7 +9,7 @@ A full-stack comments platform with authentication, threaded replies, and live u
 
 ## What this project shows off
 
-- **Auth from scratch:** session-based login/register (bcrypt password hashing, `httpOnly` session cookies, server-side session table) rather than reaching for a third-party auth provider — so I could show I understand what those providers are actually doing under the hood.
+- **Auth from scratch:** session-based login/register (bcrypt password hashing, `httpOnly` session cookies, server-side session table) rather than reaching for a third-party auth provider
 - **Real data modeling, not just CRUD:** threaded replies (self-referencing `parent` column), and anonymized-not-cascaded account deletion so deleting a user doesn't silently break other people's reply threads.
 - **Realtime updates:** an SSE (`/comments/stream`) endpoint so comment creates/edits/deletes push to every connected client live, without polling.
 - **Ownership & authorization:** every mutating endpoint checks that the requester owns the resource (can't edit/delete someone else's comment, can't delete someone else's account) and returns proper 401/403s rather than trusting the frontend.
