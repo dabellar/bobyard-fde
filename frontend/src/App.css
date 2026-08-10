@@ -1,6 +1,5 @@
 /* 
     Darleine Abellard
-    Bobyard FDE/Full Stack Engineer Challenge
 */
 
 /* 
@@ -16,19 +15,28 @@ Color Palette:
     #155724 -> dark green (status/success text, unchanged)
 */
 
+html,
 body {
+  height: 100%;
   margin: 0;
+}
+
+body {
   background-color: #e8e3f0;
   font-family: Verdana, Geneva, sans-serif;
   font-size: 13px;
   color: #2e2438;
+  overflow: hidden;
 }
 
 .app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
   max-width: 100%;
-  height: auto;
   margin: 0 auto;
   padding: 1rem;
+  box-sizing: border-box;
 }
 
 .btn {
@@ -64,7 +72,10 @@ textarea:focus-visible {
 /* ------------------- PAGE HEADER ------------------- */
 
 .app-header {
-  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .app-header h1 {
@@ -143,7 +154,8 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  max-height: 600px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -215,12 +227,6 @@ textarea:focus-visible {
   color: #5b3a8e;
 }
 
-#likes-btn-under {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 /* ------------------- EDIT FORM (inline) ------------------- */
 
 .edit-comment-form {
@@ -274,4 +280,95 @@ textarea:focus-visible {
 .delete-overlay p {
   margin: 0;
   font-weight: bold;
+}
+
+/* ------------------- AUTH FORM ------------------- */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 280px;
+  padding: 1rem;
+  margin-top: 0.75rem;
+  border: 1px solid #b3a5c9;
+  border-radius: 8px;
+  background-color: #f3f0f8;
+}
+
+.auth-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #b3a5c9;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.auth-form input[type="submit"] {
+  align-self: flex-start;
+}
+
+/* ------------------- COMMENT CONTENT WRAPPER ------------------- */
+
+.comment-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0; /* prevents long comment text from overflowing the flex row */
+}
+
+/* ------------------- REPLY FORM ------------------- */
+
+.reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0.75rem 0.75rem 0.75rem;
+}
+
+.reply-form textarea {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem;
+  border: 1px solid #b3a5c9;
+  border-radius: 8px;
+  background-color: #ffffff;
+  resize: vertical;
+  min-height: 2.5rem;
+}
+
+.reply-form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ------------------- BOTTOM BAR (footer + replies toggle) ------------------- */
+
+.comment-bottom {
+  margin-top: auto; /* pushes this whole block to the bottom of the card */
+}
+
+.replies-toggle {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: #5b3a8e;
+  font-weight: bold;
+  font-size: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0 0.75rem 0.6rem 0.75rem;
+}
+
+.replies-toggle:hover {
+  text-decoration: underline;
 }
